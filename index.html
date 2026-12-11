@@ -184,10 +184,7 @@ const G4=[['Brand Identity & Visual Strategy','Luxury Logos|Packaging Design|Edi
 const CT=[['EMAIL','praishyqueen509@gmail.com','mailto:praishyqueen509@gmail.com','Write','praishyqueen509@gmail.com'],['WHATSAPP','+92 304 6134629','https://wa.me/923046134629','Chat','+92 304 6134629'],['LINKEDIN','fiza-sadiq-a223b8440','https://www.linkedin.com/in/fiza-sadiq-a223b8440/','Open','https://www.linkedin.com/in/fiza-sadiq-a223b8440/'],['STUDIO & PORTFOLIO','Elorina Studio · Behance: Praishy Queen — Fiza Sadiq','https://fiza-sadiq-luxe-studio.lovable.app','Visit','https://fiza-sadiq-luxe-studio.lovable.app']];
 
 /* ---------- procedural artwork (used for 3D slabs, cards, modal) ---------- */
-const artCache={};
-function art(i,w=600,h=800){const k=i+'_'+w;if(artCache[k])return artCache[k];
 const IMGS=[
-  const IMGS=[
   './serumskincarebyfiza.jfif',
   './perfumebyfiza2.jfif',
   './thequiteartofbigeningbyfiza.jfif',
@@ -201,15 +198,6 @@ function art(i,w=600,h=800){
   const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');
   x.fillStyle='#0d0b10';x.fillRect(0,0,w,h);
   const img=new Image();img.src=IMGS[i];
-  img.onload=()=>{
-    const r=Math.max(w/img.naturalWidth,h/img.naturalHeight),nw=img.naturalWidth*r,nh=img.naturalHeight*r;
-    x.drawImage(img,(w-nw)/2,(h-nh)/2,nw,nh);
-    document.querySelectorAll(`.card[data-i="${i}"] img`).forEach(el=>el.src=c.toDataURL('image/jpeg',0.92));
-    if($('#md').classList.contains('on')&&$('#mh').textContent===P[i].t)$('#mi').src=c.toDataURL('image/jpeg',0.92);
-    if(window._tex&&window._tex[i])window._tex[i].needsUpdate=true;
-  };
-  return artCache[k]=c;
-}
   img.onload=()=>{
     const r=Math.max(w/img.naturalWidth,h/img.naturalHeight),nw=img.naturalWidth*r,nh=img.naturalHeight*r;
     x.drawImage(img,(w-nw)/2,(h-nh)/2,nw,nh);
