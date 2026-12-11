@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fiza Sadiq — Elorina by Fiza</title>
+<meta name="claude:search" content="Interactive 3D luxury portfolio for graphic designer Fiza Sadiq (Elorina by Fiza). A gold silk ribbon and crystal sculpture, a 3D gallery pedestal for six projects, and a pantone-style swatch fan for skills. Dark obsidian and champagne-gold editorial design, similar to a fashion house lookbook.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<style>
+:root{--ob:#07060A;--gl:rgba(18,16,24,.72);--au:#E2B857;--rg:#D49A7A;--iv:#FAF6EE;--mu:rgba(250,246,238,.68);--ln:rgba(226,184,87,.22);color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:inherit;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px;background:var(--ob)}
+body{background:var(--ob);color:var(--iv);font:400 16px/1.65 'Plus Jakarta Sans',system-ui,sans-serif;overflow-x:hidden}
+#gl{position:fixed;inset:0;width:100%;height:100%;z-index:0;display:block}
+main,nav,footer{position:relative;z-index:1}
+a{color:inherit;text-decoration:none}
+.serif{font-family:'Cormorant Garamond',Georgia,serif}
+.tag{font-size:12px;letter-spacing:.22em;color:var(--au);margin-bottom:14px;display:block}
+h1,h2{font-family:'Cormorant Garamond',Georgia,serif;font-weight:400;line-height:.95;letter-spacing:-.01em}
+h1{font-size:clamp(60px,12vw,150px)}h2{font-size:clamp(40px,6.5vw,84px);margin-bottom:18px}
+em{color:var(--rg)}
+.gold{background:linear-gradient(100deg,#F5DC9A,#E2B857 45%,#B8873A);-webkit-background-clip:text;background-clip:text;color:transparent}
+section{padding:110px 6vw;position:relative}
+.glass{background:var(--gl);border:1px solid var(--ln);border-radius:18px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+/* nav */
+nav{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:14px 6vw;background:linear-gradient(var(--ob),transparent)}
+nav .mono{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:20px;letter-spacing:.14em}
+nav ul{display:flex;gap:28px;list-style:none;padding:0;font-size:13px;color:var(--mu)}
+nav ul a:hover{color:var(--au)}
+.btn{display:inline-block;padding:13px 26px;border-radius:99px;font-weight:700;font-size:14px;border:1px solid var(--au);transition:transform .25s,background .25s,color .25s;cursor:pointer;background:none;color:var(--iv);font-family:inherit;will-change:transform}
+.btn.fill{background:linear-gradient(100deg,#F5DC9A,#E2B857 50%,#C69641);color:#1a1208;border-color:transparent}
+.btn:hover{background:var(--au);color:#1a1208}
+.btn:focus-visible,a:focus-visible,button:focus-visible{outline:2px solid var(--au);outline-offset:3px}
+/* hero */
+#home{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding-top:120px}
+.hero-t{max-width:680px}
+.badge{display:inline-flex;gap:8px;align-items:center;padding:8px 16px;border-radius:99px;font-size:13px;margin-bottom:26px}
+.badge i{width:8px;height:8px;border-radius:50%;background:#6fe3a1;box-shadow:0 0 12px #6fe3a1;animation:p 2s infinite}
+@keyframes p{50%{opacity:.35}}
+.sub{font:italic 600 clamp(22px,3vw,34px)/1.25 'Cormorant Garamond',serif;margin:20px 0 8px}
+.studio{color:var(--au);letter-spacing:.2em;font-size:13px;margin-bottom:22px}
+.bio{color:var(--mu);max-width:560px}
+.meta{margin:22px 0 28px;font-size:14px;color:var(--mu);display:grid;gap:4px}
+.row{display:flex;flex-wrap:wrap;gap:12px}
+.mask{display:block;overflow:hidden;padding-bottom:.08em}
+.mask>span{display:inline-block;transform:translateY(110%);animation:up 1.1s .2s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes up{to{transform:none}}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .8s,transform .8s}.rv.in{opacity:1;transform:none}
+/* marquee */
+.mq{overflow:hidden;border-block:1px solid var(--ln);background:rgba(7,6,10,.6);padding:18px 0;white-space:nowrap}
+.mq div{display:inline-block;animation:m 32s linear infinite;font:italic 400 28px 'Cormorant Garamond',serif;color:var(--au)}
+.mq span{margin:0 26px}
+@keyframes m{to{transform:translateX(-50%)}}
+/* work */
+.split{display:grid;grid-template-columns:1.15fr .85fr;gap:30px;align-items:start}
+.stage-space{display:none}
+.pills{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 26px}
+.pill{padding:9px 18px;border-radius:99px;border:1px solid var(--ln);background:none;color:var(--mu);font:500 13px 'Plus Jakarta Sans',sans-serif;cursor:pointer;transition:.25s}
+.pill.on,.pill:hover{background:var(--au);color:#1a1208;border-color:var(--au)}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.card{cursor:pointer;overflow:hidden;text-align:left;color:inherit;font:inherit;padding:0;transition:transform .35s,border-color .35s}
+.card:hover,.card.act{transform:translateY(-6px);border-color:var(--au)}
+.card img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:top;display:block}
+.card div{padding:16px 18px 20px}
+.card small{color:var(--au);font-size:11px;letter-spacing:.16em}
+.card h3{font:600 23px/1.1 'Cormorant Garamond',serif;margin:6px 0}
+.card p{font-size:13px;color:var(--mu);line-height:1.5}
+/* skills */
+.fan-ui{max-width:560px}
+.pl{display:grid;gap:8px;margin:22px 0}
+.pb{display:flex;justify-content:space-between;align-items:center;width:100%;padding:14px 20px;border-radius:14px;border:1px solid var(--ln);background:var(--gl);color:var(--iv);font:500 15px 'Plus Jakarta Sans',sans-serif;cursor:pointer;transition:.3s}
+.pb.on{border-color:var(--au);background:rgba(226,184,87,.14);transform:translateX(8px)}
+.pd{padding:22px;min-height:190px}
+.pd p{color:var(--mu);font-size:14px;margin-bottom:14px}
+.bar{margin:9px 0;font-size:13px}.bar b{display:flex;justify-content:space-between;font-weight:500}
+.bar u{display:block;height:5px;border-radius:9px;background:rgba(255,255,255,.1);margin-top:5px;overflow:hidden;text-decoration:none}
+.bar u i{display:block;height:100%;background:linear-gradient(90deg,var(--rg),var(--au));width:0;transition:width .9s}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:54px}
+.g4 .glass{padding:24px}.g4 h3{font:600 24px/1.1 'Cormorant Garamond',serif;margin-bottom:12px;color:var(--au)}
+.chips{display:flex;flex-wrap:wrap;gap:7px}.chips span{font-size:12px;padding:5px 11px;border-radius:99px;background:rgba(250,246,238,.07);color:var(--mu)}
+/* credentials */
+.cr{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:30px}
+.cr .glass{padding:28px}
+.cr h3{font:600 26px/1.1 'Cormorant Garamond',serif;margin:6px 0 10px}
+.cr small{color:var(--au);letter-spacing:.14em;font-size:11px}
+.cr p,.cr li{color:var(--mu);font-size:14px}
+.cr ul{padding-left:18px;margin-top:8px}
+code{font-size:11px;word-break:break-all;color:var(--rg)}
+/* contact */
+#contact{text-align:center;padding-bottom:70px}
+#contact p.s{max-width:620px;margin:0 auto 40px;color:var(--mu)}
+.cc{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;text-align:left}
+.cc .glass{padding:26px;display:flex;flex-direction:column;gap:6px;transition:transform .35s,border-color .35s;min-width:0}
+.cc .glass:hover{transform:translateY(-6px);border-color:var(--au)}
+.cc small{color:var(--au);letter-spacing:.16em;font-size:11px}
+.cc h3{font:600 22px/1.2 'Cormorant Garamond',serif;word-break:break-word}
+.cc .a{display:flex;gap:10px;margin-top:auto;padding-top:14px;flex-wrap:wrap}
+.cc .a .btn{padding:8px 16px;font-size:12px}
+footer{text-align:center;padding:30px 6vw 50px;color:var(--mu);font-size:13px;border-top:1px solid var(--ln);background:rgba(7,6,10,.7)}
+#toast{position:fixed;left:50%;bottom:calc(28px + env(safe-area-inset-bottom,0px));transform:translate(-50%,40px);opacity:0;background:var(--au);color:#1a1208;padding:12px 22px;border-radius:99px;font-weight:700;font-size:14px;z-index:60;transition:.4s;pointer-events:none}
+#toast.on{transform:translate(-50%,0);opacity:1}
+/* modal */
+#md{position:fixed;inset:0;z-index:50;background:rgba(7,6,10,.88);backdrop-filter:blur(10px);display:none;align-items:center;justify-content:center;padding:20px}
+#md.on{display:flex}
+#md .box{max-width:960px;width:100%;max-height:92vh;overflow:auto;display:grid;grid-template-columns:.9fr 1.1fr;animation:pop .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes pop{from{opacity:0;transform:scale(.94) translateY(20px)}}
+#md img{width:100%;height:100%;object-fit:cover;min-height:300px;display:block}
+#md .tx{padding:40px 34px;position:relative}
+#md h3{font:600 clamp(30px,4vw,44px)/1 'Cormorant Garamond',serif;margin:8px 0 14px}
+#md .x{position:absolute;top:14px;right:16px;font-size:26px;background:none;border:0;color:var(--iv);cursor:pointer}
+#md .brands{color:var(--rg);font-size:13px;margin-bottom:12px}
+#md p{color:var(--mu)}
+@media(max-width:1000px){.g4,.cc{grid-template-columns:repeat(2,1fr)}.cr{grid-template-columns:1fr}}
+@media(max-width:900px){
+ nav ul{display:none}section{padding:80px 20px}nav{padding:12px 20px}
+ .split{grid-template-columns:1fr}.stage-space{display:block;height:42vh}
+ .cards{grid-template-columns:1fr 1fr}
+ #home{padding-top:100px;justify-content:flex-end;padding-bottom:60px}
+ #md .box{grid-template-columns:1fr}#md img{min-height:0;height:220px}
+}
+@media(max-width:560px){.cards,.g4,.cc{grid-template-columns:1fr}.card p{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition-duration:.01s!important;scroll-behavior:auto!important}.mq div{animation:none}.mask>span{transform:none}.rv{opacity:1;transform:none}}
+</style></head>
+<body>
+<canvas id="gl" aria-hidden="true"></canvas>
+<nav><a href="#home" class="mono">ELORINA // FIZA</a>
+<ul><li><a href="#home">Atelier</a></li><li><a href="#work">Exhibition</a></li><li><a href="#skills">Capabilities</a></li><li><a href="#credentials">Credentials</a></li><li><a href="#contact">Commission</a></li></ul>
+<a href="#contact" class="btn fill mag">Book a Project</a></nav>
+<main>
+<section id="home"><div class="hero-t">
+<span class="badge glass"><i></i>Available for Brand Campaigns &amp; Freelance</span>
+<span class="tag">ATELIER // 01</span>
+<h1 class="gold"><span class="mask"><span>Fiza Sadiq</span></span></h1>
+<p class="sub">Lead Graphic Designer, Visual Strategist &amp; AI Commercial Creator</p>
+<p class="studio">ELORINA BY FIZA</p>
+<p class="bio">Data-driven Gen-Z Computer Science student and design engineer blending luxury editorial aesthetics, consumer psychology, and generative AI workflows to craft scroll-stopping brand identities, prestige skincare &amp; fragrance campaigns, book jackets, and commercial video ads.</p>
+<div class="meta"><span>📍 Sheikhupura, Punjab, Pakistan</span><span>🎓 BS Computer Science — Virtual University of Pakistan (2026 – 2029)</span></div>
+<div class="row"><a href="#work" class="btn fill mag">View Exhibition</a><a class="btn mag" href="https://www.behance.net/" target="_blank" rel="noopener">Behance Portfolio</a><a class="btn mag" href="https://www.linkedin.com/in/fiza-sadiq-a223b8440/" target="_blank" rel="noopener">LinkedIn</a><a class="btn mag" href="https://www.fiverr.com/" target="_blank" rel="noopener">Hire on Fiverr</a></div>
+</div></section>
+<div class="mq" aria-hidden="true"><div id="mq"></div></div>
+
+<section id="work"><span class="tag">EXHIBITION // 02</span><h2>Selected <em>Work</em></h2>
+<div class="split"><div>
+<div class="pills" id="pills"></div><div class="cards" id="cards"></div></div>
+<div class="stage-space" aria-hidden="true"></div></div></section>
+
+<section id="skills"><span class="tag">SWATCH DECK // 03</span><h2>Creative <em>Capabilities</em></h2>
+<div class="fan-ui"><p style="color:var(--mu)">Pick a pillar to fan out its swatch card.</p>
+<div class="pl" id="pl"></div><div class="pd glass" id="pd" aria-live="polite"></div></div>
+<div class="g4" id="g4"></div></section>
+
+<section id="credentials"><span class="tag">CREDENTIALS // 04</span><h2>Experience, <em>Education</em> &amp; Certificates</h2>
+<div class="cr">
+<div class="glass rv"><small>EXPERIENCE · OCT 2026 – PRESENT</small><h3>Remote Graphic &amp; Visual Layout Designer</h3><p><b>Fiverr (Freelance) · Remote</b></p><p style="margin-top:8px">Delivering visual layouts, social media branding, and commercial creatives for global clients under <b>Elorina by Fiza</b>.</p></div>
+<div class="glass rv"><small>EDUCATION · FEB 2026 – OCT 2029</small><h3>BS Computer Science</h3><p><b>Virtual University of Pakistan (VU) · Grade 3.5</b></p><p style="margin-top:8px">Activities: VULMS Programming Club, HarvardX Rhetoric Cohort, GenAI Design Circle.</p></div>
+<div class="glass rv"><small>CERTIFICATIONS</small><h3>HarvardX &amp; IBM</h3><ul><li><b>Rhetoric: The Art of Persuasive Writing and Public Speaking</b> — HarvardX, issued Nov 2026<br><code>ID 85f72b4df03b4bdfaa16547603e9c20c</code></li><li style="margin-top:8px"><b>IBM Generative AI Certification</b></li></ul></div>
+</div></section>
+
+<section id="contact"><span class="tag">COMMISSION // 05</span><h2 class="gold">Let’s Craft Visuals<br>That Convert.</h2>
+<p class="s">Available for luxury brand identities, skincare &amp; fragrance campaigns, pitch decks, thumbnails, and AI commercial video ads.</p>
+<div class="cc" id="cc"></div></section>
+</main>
+<footer>© 2026 Fiza Sadiq · Elorina by Fiza · Sheikhupura, Punjab, Pakistan</footer>
+<div id="md" role="dialog" aria-modal="true" aria-label="Case study"><div class="box glass"><img id="mi" alt=""><div class="tx"><button class="x" id="mx" aria-label="Close">×</button><span class="tag" id="mt"></span><h3 id="mh"></h3><p class="brands" id="mb"></p><p id="mp"></p><a href="#contact" class="btn fill" id="mc" style="margin-top:22px">Commission similar work</a></div></div></div>
+<div id="toast"></div>
+
+<script>
+const $=s=>document.querySelector(s),RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const CAT=['Luxury Beauty & Fragrance','Editorial & Thumbnails','AI Commercials'];
+const P=[
+{t:'Prestige Skincare & Serum Campaigns',c:0,b:'PCA Skin · Shiseido · Colorescience · L’Occitane · Clarins · Elemis · Aveda · Natura Bissé',d:'Clinical-luxury visual storytelling with 3-second benefit-first hooks. Serum viscosity and botanical framing are engineered for Meta and TikTok ads and Amazon A+ content.'},
+{t:'Haute Parfumerie Visual Suite',c:0,b:'Lancôme · Ralph Lauren',d:'High-contrast studio lighting paired with sensory ingredient storytelling (Damask rose, jasmine, cedarwood, lavender) so viewers feel the scent through the screen.'},
+{t:'The Quiet Art of Beginning Again',c:1,b:'Editorial book cover',d:'Complete hardcover jacket architecture (front, spine and back) in obsidian black and champagne gold, with custom serif typography and delicate botanical illustration.'},
+{t:'AI Commercial Video Ads',c:2,b:'Skincare · Café · Smartwatch concepts',d:'End-to-end commercial direction: AI product shots, presenter integration, voiceover pacing, synchronized kinetic captions, and sound design.'},
+{t:'CRISPYZ BRICKZ Thumbnail',c:1,b:'YouTube · LEGO T-Rex',d:'Cinematic lighting, bold black, orange and yellow contrast, and visual depth engineered to maximize click-through rates.'},
+{t:'Social Carousels & Brand Systems',c:1,b:'Instagram · LinkedIn',d:'Strategic multi-slide visual storytelling and conversion-focused static campaigns built on clear visual hierarchy.'}];
+const PIL=[
+['Brand Identity','Luxury logos, visual hierarchy, typography and customer persona mapping for brands that need to look expensive.',[['Adobe Illustrator',96],['Adobe Photoshop',94],['Figma (UI/UX)',82]]],
+['Luxury Packaging','Packaging design and Amazon A+ e-commerce content for prestige skincare and fragrance.',[['Packaging Design',92],['Amazon A+ & Ads',88],['Canva Pro',90]]],
+['AI Video Direction','AI commercial video production with prompt-driven art direction, pacing and sound.',[['Adobe Firefly',86],['Claude · ChatGPT · Gemini',90],['Commercial Video',84]]],
+['Editorial Layout','Book jackets, covers, carousels and Gamma executive decks with strong typographic structure.',[['Editorial Layouts',93],['Typography',95],['Gamma Executive Decks',85]]],
+['Persuasive Rhetoric','HarvardX rhetoric, consumer psychology and CTR optimization behind every visual decision.',[['HarvardX Rhetoric',90],['Consumer Psychology',88],['CS201 Programming (VU)',80]]]];
+const G4=[['Brand Identity & Visual Strategy','Luxury Logos|Packaging Design|Editorial Layouts|Typography|Visual Hierarchy|Customer Persona Mapping|Amazon A+ & E-Commerce Ads'],['Design & Production Suite','Adobe Photoshop|Adobe Illustrator|Canva Pro|Figma (UI/UX Design)|Gamma Executive Decks'],['Generative AI & Video Pipeline','AI Commercial Video Production|Adobe Firefly|Claude|ChatGPT|Gemini|Prompt-Driven Art Direction'],['Persuasion & Technical Edge','HarvardX Rhetoric & Persuasive Writing|CS201 Programming Fundamentals (VU)|Consumer Psychology & CTR Optimization']];
+const CT=[['EMAIL','praishyqueen509@gmail.com','mailto:praishyqueen509@gmail.com','Write','praishyqueen509@gmail.com'],['WHATSAPP','+92 304 6134629','https://wa.me/923046134629','Chat','+92 304 6134629'],['LINKEDIN','fiza-sadiq-a223b8440','https://www.linkedin.com/in/fiza-sadiq-a223b8440/','Open','https://www.linkedin.com/in/fiza-sadiq-a223b8440/'],['STUDIO & PORTFOLIO','Elorina Studio · Behance: Praishy Queen — Fiza Sadiq','https://fiza-sadiq-luxe-studio.lovable.app','Visit','https://fiza-sadiq-luxe-studio.lovable.app']];
+
+/* ---------- procedural artwork (used for 3D slabs, cards, modal) ---------- */
+const artCache={};
+function art(i,w=600,h=800){const k=i+'_'+w;if(artCache[k])return artCache[k];
+const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');
+const pal=[['#1a1118','#6a4040'],['#0d0b10','#4a3320'],['#07060A','#1c1610'],['#10101a','#322a52'],['#e8761a','#f6c320'],['#14101a','#4a2f3a']][i];
+let g=x.createLinearGradient(0,0,w,h);g.addColorStop(0,pal[0]);g.addColorStop(1,pal[1]);x.fillStyle=g;x.fillRect(0,0,w,h);
+const au=x.createLinearGradient(0,0,w,h);au.addColorStop(0,'#F5DC9A');au.addColorStop(.5,'#E2B857');au.addColorStop(1,'#B8873A');
+x.strokeStyle=au;x.fillStyle=au;x.lineWidth=w/220;const cx=w/2,u=w/600;
+const rr=(a,b,cw,ch,r)=>{x.beginPath();x.moveTo(a+r,b);x.arcTo(a+cw,b,a+cw,b+ch,r);x.arcTo(a+cw,b+ch,a,b+ch,r);x.arcTo(a,b+ch,a,b,r);x.arcTo(a,b,a+cw,b,r);x.closePath()};
+if(i==0){rr(cx-70*u,330*u,140*u,260*u,22*u);x.globalAlpha=.25;x.fill();x.globalAlpha=1;x.stroke();rr(cx-26*u,250*u,52*u,80*u,8*u);x.fill();x.beginPath();x.arc(cx,160*u,34*u,0,7);x.fill();x.fillStyle='#fff';x.globalAlpha=.8;x.beginPath();x.ellipse(cx,410*u,10*u,22*u,0,0,7);x.fill();x.globalAlpha=1}
+if(i==1){for(let k=0;k<4;k++){x.globalAlpha=.15+k*.1;x.beginPath();x.arc(cx,330*u,(210-k*40)*u,0,7);x.stroke()}x.globalAlpha=1;rr(cx-80*u,250*u,160*u,260*u,16*u);x.globalAlpha=.3;x.fill();x.globalAlpha=1;x.stroke();x.fillRect(cx-34*u,190*u,68*u,60*u);x.fillStyle='#07060A';x.fillRect(cx-50*u,330*u,100*u,70*u);x.fillStyle=au}
+if(i==2){x.strokeRect(36*u,36*u,w-72*u,h-72*u);for(let k=0;k<9;k++){x.beginPath();x.moveTo(cx,520*u);x.bezierCurveTo(cx-120*u+k*28*u,400*u,cx-100*u+k*24*u,280*u,cx-70*u+k*18*u,160*u);x.stroke()}x.font=`600 ${58*u}px "Cormorant Garamond",serif`;x.textAlign='center';x.fillText('The Quiet Art',cx,640*u);x.font=`italic ${44*u}px "Cormorant Garamond",serif`;x.fillText('of Beginning Again',cx,690*u)}
+if(i==3){rr(cx-190*u,200*u,380*u,240*u,22*u);x.stroke();x.beginPath();x.moveTo(cx-30*u,270*u);x.lineTo(cx+50*u,320*u);x.lineTo(cx-30*u,370*u);x.closePath();x.fill();x.fillRect(cx-190*u,480*u,380*u,5*u);x.globalAlpha=.4;for(let k=0;k<20;k++)x.fillRect(cx-190*u+k*19*u,520*u,9*u,(14+Math.abs(Math.sin(k*1.7))*50)*u);x.globalAlpha=1}
+if(i==4){x.fillStyle='#07060A';x.globalAlpha=.85;x.beginPath();x.moveTo(60*u,520*u);x.lineTo(180*u,260*u);x.lineTo(380*u,200*u);x.lineTo(540*u,330*u);x.lineTo(500*u,520*u);x.closePath();x.fill();x.globalAlpha=1;x.fillStyle='#fff';x.font=`900 ${78*u}px "Plus Jakarta Sans",sans-serif`;x.textAlign='center';x.fillText('CRISPYZ',cx,640*u);x.fillStyle='#07060A';x.fillText('BRICKZ',cx,720*u)}
+if(i==5){for(let k=0;k<3;k++){x.globalAlpha=.35+k*.3;rr(80*u+k*70*u,230*u+k*30*u,260*u,330*u,16*u);x.stroke();x.fillRect(110*u+k*70*u,270*u+k*30*u,120*u,6*u);x.fillRect(110*u+k*70*u,300*u+k*30*u,180*u,3*u)}x.globalAlpha=1}
+if(i!=2&&i!=4){x.textAlign='center';x.fillStyle=au;x.font=`italic 600 ${38*u}px "Cormorant Garamond",serif`;const ws=P[i].t.split(' '),m=Math.ceil(ws.length/2);x.fillText(ws.slice(0,m).join(' '),cx,650*u);x.fillText(ws.slice(m).join(' '),cx,700*u)}
+return artCache[k]=c}
+
+/* ---------- UI ---------- */
+$('#mq').innerHTML=('<span>BRAND IDENTITY</span><span>✦</span><span>LUXURY PACKAGING</span><span>✦</span><span>AI COMMERCIAL VIDEO</span><span>✦</span><span>EDITORIAL COVERS</span><span>✦</span><span>VISUAL STRATEGY</span><span>✦</span>').repeat(4);
+let filter=-1,cur=0;
+$('#pills').innerHTML=['All',...CAT].map((n,i)=>`<button class="pill${i?'':' on'}" data-f="${i-1}">${n.replace('&','&amp;')}</button>`).join('');
+function drawCards(){$('#cards').innerHTML=P.map((p,i)=>filter<0||p.c==filter?`<button class="card glass${i==cur?' act':''}" data-i="${i}"><img alt="${p.t} artwork" src="${art(i,600,450).toDataURL()}"><div><small>${CAT[p.c].toUpperCase().replace('&','&amp;')}</small><h3>${p.t}</h3><p>${p.d.slice(0,95)}…</p></div></button>`:'').join('')}
+function setCur(i){cur=i;document.querySelectorAll('.card').forEach(c=>c.classList.toggle('act',+c.dataset.i==i))}
+document.addEventListener('DOMContentLoaded',()=>{});
+$('#pills').onclick=e=>{const b=e.target.closest('.pill');if(!b)return;filter=+b.dataset.f;document.querySelectorAll('.pill').forEach(p=>p.classList.toggle('on',p==b));drawCards()};
+$('#cards').onmouseover=e=>{const c=e.target.closest('.card');if(c)setCur(+c.dataset.i)};
+$('#cards').onfocusin=$('#cards').onmouseover;
+$('#cards').onclick=e=>{const c=e.target.closest('.card');if(!c)return;const i=+c.dataset.i;setCur(i);if(innerWidth<=900&&!c.dataset.t){c.dataset.t=1;return}openM(i)};
+function openM(i){const p=P[i];$('#mi').src=art(i).toDataURL();$('#mi').alt=p.t;$('#mt').textContent=CAT[p.c].toUpperCase();$('#mh').textContent=p.t;$('#mb').textContent=p.b;$('#mp').textContent=p.d;$('#md').classList.add('on');$('#mx').focus()}
+const cl=()=>$('#md').classList.remove('on');$('#mx').onclick=cl;$('#mc').onclick=cl;$('#md').onclick=e=>{if(e.target.id=='md')cl()};addEventListener('keydown',e=>{if(e.key=='Escape')cl()});
+let pill=0;
+$('#pl').innerHTML=PIL.map((p,i)=>`<button class="pb" data-i="${i}">${p[0]}<span style="color:var(--au)">✦</span></button>`).join('');
+function setPill(i){pill=i;document.querySelectorAll('.pb').forEach((b,k)=>b.classList.toggle('on',k==i));const p=PIL[i];$('#pd').innerHTML=`<p>${p[1]}</p>`+p[2].map(m=>`<div class="bar"><b><span>${m[0]}</span><span>${m[1]}%</span></b><u><i data-w="${m[1]}"></i></u></div>`).join('');requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelectorAll('.bar i').forEach(b=>b.style.width=b.dataset.w+'%')))}
+$('#pl').onclick=e=>{const b=e.target.closest('.pb');if(b)setPill(+b.dataset.i)};$('#pl').onmouseover=e=>{const b=e.target.closest('.pb');if(b&&+b.dataset.i!=pill)setPill(+b.dataset.i)};
+$('#g4').innerHTML=G4.map(g=>`<div class="glass rv"><h3>${g[0]}</h3><div class="chips">${g[1].split('|').map(s=>`<span>${s.replace('&','&amp;')}</span>`).join('')}</div></div>`).join('');
+$('#cc').innerHTML=CT.map((c,i)=>`<div class="glass rv"><small>${c[0].replace('&','&amp;')}</small><h3>${c[1]}</h3><div class="a"><a class="btn fill" href="${c[2]}" target="_blank" rel="noopener">${c[3]}</a><button class="btn cp" data-v="${c[4]}">Copy</button></div></div>`).join('');
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),1800)}
+$('#cc').onclick=e=>{const b=e.target.closest('.cp');if(!b)return;const v=b.dataset.v;const ok=()=>{toast('Copied ✦ '+v);b.textContent='Copied'};if(navigator.clipboard)navigator.clipboard.writeText(v).then(ok,()=>toast('Press and hold to copy'));else toast('Press and hold to copy')};
+drawCards();setPill(0);
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.rv').forEach(n=>io.observe(n));
+if(!RM&&matchMedia('(pointer:fine)').matches)document.querySelectorAll('.mag').forEach(b=>{b.onmousemove=e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.22}px,${(e.clientY-r.top-r.height/2)*.3}px)`};b.onmouseleave=()=>b.style.transform=''});
+
+/* ---------- 3D ---------- */
+(function(){
+const cv=$('#gl'),R=new THREE.WebGLRenderer({canvas:cv,antialias:innerWidth>900,alpha:true,powerPreference:'high-performance'});
+R.setPixelRatio(Math.min(devicePixelRatio,1.5));R.outputEncoding=THREE.sRGBEncoding;R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1.15;
+const S=new THREE.Scene(),C=new THREE.PerspectiveCamera(38,1,.1,60);C.position.set(0,0,10);
+/* procedural studio environment for believable metal */
+const ec=document.createElement('canvas');ec.width=512;ec.height=256;const ex=ec.getContext('2d');
+let eg=ex.createLinearGradient(0,0,0,256);eg.addColorStop(0,'#fff0cf');eg.addColorStop(.45,'#3a2a34');eg.addColorStop(1,'#0a0810');ex.fillStyle=eg;ex.fillRect(0,0,512,256);
+[[60,50,'#fff',90,34],[300,70,'#ffd89a',70,26],[430,140,'#f0a58a',60,40],[180,150,'#cfe2ff',50,20]].forEach(a=>{ex.fillStyle=a[2];ex.fillRect(a[0],a[1],a[3],a[4])});
+const et=new THREE.CanvasTexture(ec);et.mapping=THREE.EquirectangularReflectionMapping;et.encoding=THREE.sRGBEncoding;
+S.environment=new THREE.PMREMGenerator(R).fromEquirectangular(et).texture;
+S.add(new THREE.AmbientLight(0xffffff,.25));
+const kl=new THREE.PointLight(0xffd9a0,2.2,40);kl.position.set(4,4,6);S.add(kl);
+const rl=new THREE.PointLight(0xd49a7a,1.6,40);rl.position.set(-5,-2,4);S.add(rl);
+const gold=new THREE.MeshStandardMaterial({color:0xE2B857,metalness:1,roughness:.22,envMapIntensity:1.5});
+const obs=new THREE.MeshStandardMaterial({color:0x14111a,metalness:.9,roughness:.18,envMapIntensity:1.3});
+const rose=new THREE.MeshStandardMaterial({color:0xD49A7A,metalness:1,roughness:.3});
+/* 01 — Kinetic silk ribbon + crystal prism */
+const H=new THREE.Group();S.add(H);
+function knot(sc,ph){const pts=[];for(let i=0;i<=160;i++){const t=i/160*Math.PI*2+ph;pts.push(new THREE.Vector3(Math.sin(t)+2*Math.sin(2*t),Math.cos(t)-2*Math.cos(2*t),-Math.sin(3*t)).multiplyScalar(sc))}return new THREE.CatmullRomCurve3(pts,true)}
+const rb1=new THREE.Mesh(new THREE.TubeGeometry(knot(.62,0),240,.1,10,true),gold);rb1.scale.z=.35;
+const rb2=new THREE.Mesh(new THREE.TubeGeometry(knot(.78,1.3),240,.065,10,true),obs);rb2.rotation.set(.5,.4,0);
+const rb3=new THREE.Mesh(new THREE.TubeGeometry(knot(.5,2.4),200,.04,8,true),rose);rb3.rotation.set(-.3,.8,.4);
+const cr=new THREE.Mesh(new THREE.OctahedronGeometry(.95,0),new THREE.MeshPhysicalMaterial({color:0xdfeaff,metalness:.15,roughness:.03,transparent:true,opacity:.88,flatShading:true,envMapIntensity:2.6,clearcoat:1,emissive:0x2a2040,emissiveIntensity:.5}));cr.scale.set(.85,1.7,.85);
+H.add(rb1,rb2,rb3,cr);
+const fl=[];for(let i=0;i<34;i++){const m=new THREE.Mesh(new THREE.PlaneGeometry(.17,.11),new THREE.MeshStandardMaterial({color:0xE2B857,metalness:1,roughness:.2,side:THREE.DoubleSide}));const a=Math.random()*6.28,r=2.4+Math.random()*1.8;m.position.set(Math.cos(a)*r,(Math.random()-.5)*5,Math.sin(a)*r*.6);m.userData={a,r,s:.1+Math.random()*.3,y:m.position.y};m.rotation.set(Math.random()*6,Math.random()*6,0);fl.push(m);H.add(m)}
+/* 02 — Studio pedestal + art slabs */
+const Gp=new THREE.Group();S.add(Gp);
+const ped=new THREE.Mesh(new THREE.CylinderGeometry(1.15,1.3,1.1,40),new THREE.MeshStandardMaterial({color:0x0e0c12,metalness:.7,roughness:.28}));ped.position.y=-1.85;
+const top=new THREE.Mesh(new THREE.CylinderGeometry(1.35,1.35,.14,48),new THREE.MeshStandardMaterial({color:0xf4efe6,roughness:.18,metalness:.05}));top.position.y=-1.23;
+const ring=new THREE.Mesh(new THREE.TorusGeometry(1.36,.025,8,64),gold);ring.rotation.x=Math.PI/2;ring.position.y=-1.15;
+const spot=new THREE.SpotLight(0xffd9a0,6,20,.5,.6);spot.position.set(1,5,5);const st=new THREE.Object3D();st.position.set(0,-.3,0);spot.target=st;
+Gp.add(ped,top,ring,spot,st);
+const slabs=P.map((p,i)=>{const tx=new THREE.CanvasTexture(art(i,600,800));tx.encoding=THREE.sRGBEncoding;tx.anisotropy=4;
+const front=new THREE.MeshStandardMaterial({map:tx,roughness:.35,metalness:.1}),back=new THREE.MeshStandardMaterial({color:0x07060A,metalness:.8,roughness:.3});
+const m=new THREE.Mesh(new THREE.BoxGeometry(1.7,2.27,.14),[gold,gold,gold,gold,front,back]);m.position.set(5,-.1,0);m.scale.setScalar(.01);Gp.add(m);return m});
+/* 03 — Pantone swatch fan */
+const F=new THREE.Group();F.position.y=-.4;S.add(F);
+const sc=[0xD49A7A,0xE2B857,0x14111a,0xFAF6EE,0x6a3a5a],sws=[];
+const NM=[['Brand','Identity'],['Luxury','Packaging'],['AI Video','Direction'],['Editorial','Layout'],['Persuasive','Rhetoric']];
+function swatch(i,x,w,h){const bg=['#D49A7A','#E2B857','#14111a','#FAF6EE','#6a3a5a'][i],ink=['#2a1410','#2a1d08','#F5DC9A','#2a1d1a','#FAF6EE'][i],ac=['#FAF6EE','#14111a','#E2B857','#B8873A','#E2B857'][i];
+x.clearRect(0,0,w,h);x.fillStyle=bg;x.fillRect(0,0,w,h);x.strokeStyle=ink;x.fillStyle=ink;x.lineWidth=3;x.globalAlpha=.45;x.strokeRect(14,14,w-28,h-28);x.globalAlpha=1;x.textAlign='center';
+const cx=w/2,cy=165;x.lineWidth=4;
+if(i==0){x.beginPath();x.arc(cx,cy,62,0,7);x.stroke();x.beginPath();x.arc(cx,cy,50,0,7);x.globalAlpha=.4;x.stroke();x.globalAlpha=1;x.font='600 58px "Cormorant Garamond",serif';x.fillText('EF',cx,cy+19);[ '#E2B857','#D49A7A','#FAF6EE','#14111a'].forEach((c,k)=>{x.fillStyle=c;x.beginPath();x.arc(cx-54+k*36,cy+98,13,0,7);x.fill();x.strokeStyle=ink;x.lineWidth=2;x.stroke()});x.fillStyle=ink}
+if(i==1){x.strokeRect(cx-48,cy-24,96,84);x.strokeRect(cx-58,cy-50,116,26);x.beginPath();x.moveTo(cx,cy-50);x.lineTo(cx,cy+60);x.stroke();x.fillStyle=ac;x.beginPath();x.moveTo(cx,cy-50);x.lineTo(cx-22,cy-72);x.lineTo(cx-4,cy-52);x.moveTo(cx,cy-50);x.lineTo(cx+22,cy-72);x.lineTo(cx+4,cy-52);x.fill();x.fillStyle=ink;x.font='italic 600 20px "Cormorant Garamond",serif';x.fillText('Elorina',cx+0,cy+90)}
+if(i==2){x.strokeRect(cx-66,cy-46,132,92);x.fillStyle=ac;x.beginPath();x.moveTo(cx-14,cy-20);x.lineTo(cx+24,cy);x.lineTo(cx-14,cy+20);x.fill();x.fillStyle=ink;x.fillRect(cx-66,cy+68,132,3);x.beginPath();x.arc(cx-20,cy+69,7,0,7);x.fillStyle=ac;x.fill();x.fillStyle=ink;for(let k=0;k<12;k++)x.fillRect(cx-66+k*11,cy+84,6,6+Math.abs(Math.sin(k*1.9))*14)}
+if(i==3){x.font='italic 600 96px "Cormorant Garamond",serif';x.fillText('Aa',cx,cy+22);x.fillStyle=ac;x.fillRect(cx-60,cy+44,56,5);x.fillStyle=ink;[[cx-60,cy+62,56],[cx-60,cy+76,40],[cx+6,cy+44,54],[cx+6,cy+58,54],[cx+6,cy+72,36]].forEach(r=>x.fillRect(r[0],r[1],r[2],3))}
+if(i==4){x.font='600 170px "Cormorant Garamond",serif';x.fillText('\u201C',cx,cy+78);x.fillStyle=ac;x.fillRect(cx-40,cy+92,80,4);x.fillStyle=ink}
+x.fillStyle=ink;x.font='600 40px "Cormorant Garamond",serif';x.fillText(NM[i][0],cx,330);x.fillText(NM[i][1],cx,374);x.fillStyle=ac;x.fillRect(cx-26,396,52,3);x.fillStyle=ink;x.globalAlpha=.7;x.font='500 12px "Plus Jakarta Sans",sans-serif';x.fillText('ELORINA \u2726 0'+(i+1),cx,430);x.globalAlpha=1}
+document.fonts&&document.fonts.ready.then(()=>sws.forEach(f=>f()));
+const cards=sc.map((c,i)=>{const geo=new THREE.BoxGeometry(.95,3.1,.05);geo.translate(0,1.55,0);
+const sc2=document.createElement('canvas');sc2.width=256;sc2.height=836;const stx=new THREE.CanvasTexture(sc2);stx.encoding=THREE.sRGBEncoding;stx.anisotropy=4;const dr=()=>{swatch(i,sc2.getContext('2d'),256,836);stx.needsUpdate=true};dr();sws.push(dr);
+const body=new THREE.MeshStandardMaterial({map:stx,roughness:.4,metalness:.15}),back=new THREE.MeshStandardMaterial({color:c,roughness:.4,metalness:.3});
+const m=new THREE.Mesh(geo,[gold,gold,gold,gold,body,back]);
+const pin=new THREE.Mesh(new THREE.CylinderGeometry(.09,.09,.3,16),gold);pin.rotation.x=Math.PI/2;pin.position.set(0,.2,0);m.add(pin);
+F.add(m);return m});
+F.position.y=-1.9;
+/* state */
+let sec=0,tgt={x:0,y:0},ptr={x:0,y:0},T=0;
+const groups=[[H],[Gp],[F]];[Gp,F].forEach(g=>{g.scale.setScalar(.01);g.visible=false});
+function size(){const w=innerWidth,h=innerHeight;R.setSize(w,h,false);C.aspect=w/h;C.updateProjectionMatrix()}size();addEventListener('resize',size);
+addEventListener('pointermove',e=>{tgt.x=e.clientX/innerWidth*2-1;tgt.y=e.clientY/innerHeight*2-1},{passive:true});
+function track(){const m=innerHeight*.45;sec=0;['home','work','skills','credentials','contact'].forEach((id,i)=>{const r=document.getElementById(id).getBoundingClientRect();if(r.top<m&&r.bottom>m)sec=i})}
+addEventListener('scroll',track,{passive:true});track();
+let vis=true;document.addEventListener('visibilitychange',()=>vis=!document.hidden);
+function frame(){requestAnimationFrame(frame);if(!vis)return;
+const dt=RM?.002:.016;T+=dt;ptr.x+=(tgt.x-ptr.x)*.06;ptr.y+=(tgt.y-ptr.y)*.06;
+const wide=innerWidth>900,ox=wide?2.7:0,oy=wide?0:(sec==1?1.55:1.7),zs=wide?1:.78;
+const tv=[sec==0?1:(sec>=3?.4:0),sec==1?1:0,sec==2?1:0];
+[H,Gp,F].forEach((g,i)=>{const s=g.scale.x+(tv[i]*zs-g.scale.x)*.07;g.scale.setScalar(Math.max(s,.001));g.visible=s>.02;
+const px=i==0&&sec>=3?(wide?3.3:0):ox,py=i==0&&sec>=3?(wide?-.3:2.5):oy;g.position.x+=(px-g.position.x)*.07;if(i==0)g.position.y+=(py-g.position.y)*.07;else g.position.y=(i==2?-1.9:0)+oy;
+g.rotation.x+=(ptr.y*.25-g.rotation.x)*.05});
+H.rotation.y=T*.35+ptr.x*.6;rb1.rotation.z=T*.3;rb2.rotation.y=-T*.4;rb3.rotation.x=T*.5;cr.rotation.y=T*.8;cr.position.y=Math.sin(T*1.5)*.12;
+fl.forEach(m=>{const d=m.userData;d.a+=d.s*dt*2;m.position.x=Math.cos(d.a)*d.r;m.position.z=Math.sin(d.a)*d.r*.6;m.position.y=d.y+Math.sin(T*1.2+d.a*3)*.2;m.rotation.x+=.02;m.rotation.y+=.03});
+kl.position.x=4+ptr.x*4;kl.position.y=4-ptr.y*3;
+Gp.rotation.y+=(ptr.x*.25-Gp.rotation.y)*.05;
+slabs.forEach((m,i)=>{const on=i==cur,tx=on?0:(i<cur?-4.5:4.5),ts=on?1:.01;m.position.x+=(tx-m.position.x)*.09;m.scale.setScalar(m.scale.x+(ts-m.scale.x)*.09);m.rotation.y+=((on?Math.sin(T*.9)*.18:(i<cur?-1.4:1.4))-m.rotation.y)*.08;m.position.y=-.1+(on?Math.sin(T*1.3)*.04:0)});
+F.rotation.y+=(ptr.x*.3-F.rotation.y)*.05;
+cards.forEach((m,i)=>{const n=cards.length,base=(i-(n-1)/2)*.36,on=i==pill,push=(i<pill?-1:i>pill?1:0)*.14;
+m.rotation.z+=(-(base+push)-m.rotation.z)*.09;m.position.z+=((on?.55:i*.06)-m.position.z)*.1;m.position.y+=((on?.3:0)-m.position.y)*.1;const s=m.scale.x+((on?1.07:1)-m.scale.x)*.1;m.scale.setScalar(s)});
+R.render(S,C)}
+frame();
+})();
+</script></body></html>
