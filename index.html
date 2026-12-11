@@ -186,20 +186,39 @@ const CT=[['EMAIL','praishyqueen509@gmail.com','mailto:praishyqueen509@gmail.com
 /* ---------- procedural artwork (used for 3D slabs, cards, modal) ---------- */
 const artCache={};
 function art(i,w=600,h=800){const k=i+'_'+w;if(artCache[k])return artCache[k];
-const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');
-const pal=[['#1a1118','#6a4040'],['#0d0b10','#4a3320'],['#07060A','#1c1610'],['#10101a','#322a52'],['#e8761a','#f6c320'],['#14101a','#4a2f3a']][i];
-let g=x.createLinearGradient(0,0,w,h);g.addColorStop(0,pal[0]);g.addColorStop(1,pal[1]);x.fillStyle=g;x.fillRect(0,0,w,h);
-const au=x.createLinearGradient(0,0,w,h);au.addColorStop(0,'#F5DC9A');au.addColorStop(.5,'#E2B857');au.addColorStop(1,'#B8873A');
-x.strokeStyle=au;x.fillStyle=au;x.lineWidth=w/220;const cx=w/2,u=w/600;
-const rr=(a,b,cw,ch,r)=>{x.beginPath();x.moveTo(a+r,b);x.arcTo(a+cw,b,a+cw,b+ch,r);x.arcTo(a+cw,b+ch,a,b+ch,r);x.arcTo(a,b+ch,a,b,r);x.arcTo(a,b,a+cw,b,r);x.closePath()};
-if(i==0){rr(cx-70*u,330*u,140*u,260*u,22*u);x.globalAlpha=.25;x.fill();x.globalAlpha=1;x.stroke();rr(cx-26*u,250*u,52*u,80*u,8*u);x.fill();x.beginPath();x.arc(cx,160*u,34*u,0,7);x.fill();x.fillStyle='#fff';x.globalAlpha=.8;x.beginPath();x.ellipse(cx,410*u,10*u,22*u,0,0,7);x.fill();x.globalAlpha=1}
-if(i==1){for(let k=0;k<4;k++){x.globalAlpha=.15+k*.1;x.beginPath();x.arc(cx,330*u,(210-k*40)*u,0,7);x.stroke()}x.globalAlpha=1;rr(cx-80*u,250*u,160*u,260*u,16*u);x.globalAlpha=.3;x.fill();x.globalAlpha=1;x.stroke();x.fillRect(cx-34*u,190*u,68*u,60*u);x.fillStyle='#07060A';x.fillRect(cx-50*u,330*u,100*u,70*u);x.fillStyle=au}
-if(i==2){x.strokeRect(36*u,36*u,w-72*u,h-72*u);for(let k=0;k<9;k++){x.beginPath();x.moveTo(cx,520*u);x.bezierCurveTo(cx-120*u+k*28*u,400*u,cx-100*u+k*24*u,280*u,cx-70*u+k*18*u,160*u);x.stroke()}x.font=`600 ${58*u}px "Cormorant Garamond",serif`;x.textAlign='center';x.fillText('The Quiet Art',cx,640*u);x.font=`italic ${44*u}px "Cormorant Garamond",serif`;x.fillText('of Beginning Again',cx,690*u)}
-if(i==3){rr(cx-190*u,200*u,380*u,240*u,22*u);x.stroke();x.beginPath();x.moveTo(cx-30*u,270*u);x.lineTo(cx+50*u,320*u);x.lineTo(cx-30*u,370*u);x.closePath();x.fill();x.fillRect(cx-190*u,480*u,380*u,5*u);x.globalAlpha=.4;for(let k=0;k<20;k++)x.fillRect(cx-190*u+k*19*u,520*u,9*u,(14+Math.abs(Math.sin(k*1.7))*50)*u);x.globalAlpha=1}
-if(i==4){x.fillStyle='#07060A';x.globalAlpha=.85;x.beginPath();x.moveTo(60*u,520*u);x.lineTo(180*u,260*u);x.lineTo(380*u,200*u);x.lineTo(540*u,330*u);x.lineTo(500*u,520*u);x.closePath();x.fill();x.globalAlpha=1;x.fillStyle='#fff';x.font=`900 ${78*u}px "Plus Jakarta Sans",sans-serif`;x.textAlign='center';x.fillText('CRISPYZ',cx,640*u);x.fillStyle='#07060A';x.fillText('BRICKZ',cx,720*u)}
-if(i==5){for(let k=0;k<3;k++){x.globalAlpha=.35+k*.3;rr(80*u+k*70*u,230*u+k*30*u,260*u,330*u,16*u);x.stroke();x.fillRect(110*u+k*70*u,270*u+k*30*u,120*u,6*u);x.fillRect(110*u+k*70*u,300*u+k*30*u,180*u,3*u)}x.globalAlpha=1}
-if(i!=2&&i!=4){x.textAlign='center';x.fillStyle=au;x.font=`italic 600 ${38*u}px "Cormorant Garamond",serif`;const ws=P[i].t.split(' '),m=Math.ceil(ws.length/2);x.fillText(ws.slice(0,m).join(' '),cx,650*u);x.fillText(ws.slice(m).join(' '),cx,700*u)}
-return artCache[k]=c}
+const IMGS=[
+  const IMGS=[
+  './serumskincarebyfiza.jfif',
+  './perfumebyfiza2.jfif',
+  './thequiteartofbigeningbyfiza.jfif',
+  './AIcommercialvideosbyfiza.jpg',
+  './crispybricksthumbnail.jfif',
+  './socialcarouselsandbrandsystems.jfif'
+];
+const artCache={};
+function art(i,w=600,h=800){
+  const k=i+'_'+w;if(artCache[k])return artCache[k];
+  const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');
+  x.fillStyle='#0d0b10';x.fillRect(0,0,w,h);
+  const img=new Image();img.src=IMGS[i];
+  img.onload=()=>{
+    const r=Math.max(w/img.naturalWidth,h/img.naturalHeight),nw=img.naturalWidth*r,nh=img.naturalHeight*r;
+    x.drawImage(img,(w-nw)/2,(h-nh)/2,nw,nh);
+    document.querySelectorAll(`.card[data-i="${i}"] img`).forEach(el=>el.src=c.toDataURL('image/jpeg',0.92));
+    if($('#md').classList.contains('on')&&$('#mh').textContent===P[i].t)$('#mi').src=c.toDataURL('image/jpeg',0.92);
+    if(window._tex&&window._tex[i])window._tex[i].needsUpdate=true;
+  };
+  return artCache[k]=c;
+}
+  img.onload=()=>{
+    const r=Math.max(w/img.naturalWidth,h/img.naturalHeight),nw=img.naturalWidth*r,nh=img.naturalHeight*r;
+    x.drawImage(img,(w-nw)/2,(h-nh)/2,nw,nh);
+    document.querySelectorAll(`.card[data-i="${i}"] img`).forEach(el=>el.src=c.toDataURL('image/jpeg',0.92));
+    if($('#md').classList.contains('on')&&$('#mh').textContent===P[i].t)$('#mi').src=c.toDataURL('image/jpeg',0.92);
+    if(window._tex&&window._tex[i])window._tex[i].needsUpdate=true;
+  };
+  return artCache[k]=c;
+}
 
 /* ---------- UI ---------- */
 $('#mq').innerHTML=('<span>BRAND IDENTITY</span><span>✦</span><span>LUXURY PACKAGING</span><span>✦</span><span>AI COMMERCIAL VIDEO</span><span>✦</span><span>EDITORIAL COVERS</span><span>✦</span><span>VISUAL STRATEGY</span><span>✦</span>').repeat(4);
@@ -260,7 +279,7 @@ const top=new THREE.Mesh(new THREE.CylinderGeometry(1.35,1.35,.14,48),new THREE.
 const ring=new THREE.Mesh(new THREE.TorusGeometry(1.36,.025,8,64),gold);ring.rotation.x=Math.PI/2;ring.position.y=-1.15;
 const spot=new THREE.SpotLight(0xffd9a0,6,20,.5,.6);spot.position.set(1,5,5);const st=new THREE.Object3D();st.position.set(0,-.3,0);spot.target=st;
 Gp.add(ped,top,ring,spot,st);
-const slabs=P.map((p,i)=>{const tx=new THREE.CanvasTexture(art(i,600,800));tx.encoding=THREE.sRGBEncoding;tx.anisotropy=4;
+const slabs=P.map((p,i)=>{const tx=new THREE.CanvasTexture(art(i,600,800));(window._tex=window._tex||[])[i]=tx;tx.encoding=THREE.sRGBEncoding;tx.anisotropy=4;
 const front=new THREE.MeshStandardMaterial({map:tx,roughness:.35,metalness:.1}),back=new THREE.MeshStandardMaterial({color:0x07060A,metalness:.8,roughness:.3});
 const m=new THREE.Mesh(new THREE.BoxGeometry(1.7,2.27,.14),[gold,gold,gold,gold,front,back]);m.position.set(5,-.1,0);m.scale.setScalar(.01);Gp.add(m);return m});
 /* 03 — Pantone swatch fan */
